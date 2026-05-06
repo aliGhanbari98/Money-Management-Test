@@ -6,6 +6,22 @@ const { validator } = require('../middlewares/validator');
 
 const router = express.Router();
 
+router.get(
+  '/report',
+  isAuth,
+  rbac('transactions', 'read'),
+  validator({ query: 'transactionReportQuery' }),
+  controller.report
+);
+
+router.get(
+  '/categories',
+  isAuth,
+  rbac('transactions', 'read'),
+  validator({ query: 'transactionCategoriesQuery' }),
+  controller.categories
+);
+
 router
   .route('/')
   .get(isAuth, rbac('transactions', 'read'), validator({ query: 'transactionListQuery' }), controller.list)
